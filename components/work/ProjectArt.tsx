@@ -700,6 +700,78 @@ const pct = (v: number): string => `scaleX(${v / 80})`;
  * roll back when the number was luck. The baseline never moves
  * either way, which is the entire contract.
  */
+/* ReviewLens: one dashboard page, the diff with the review's note on the
+   line it is about. The toggle swaps in the suggested change, which is
+   what a one-click suggestion would commit, and only once you post it. */
+const RL_BEFORE = [
+  { n: 86, sign: " ", code: 'if (event.type === "refund") {' },
+  { n: 87, sign: "+", code: "  await refund(event.orderId);" },
+  { n: 88, sign: "+", code: "  await markRefunded(event.orderId);" }
+];
+const RL_AFTER = [
+  RL_BEFORE[0],
+  { n: 87, sign: "+", code: "  if (await isRefunded(event.orderId)) return;" },
+  { n: 88, sign: "+", code: "  await refund(event.orderId);" },
+  { n: 89, sign: "+", code: "  await markRefunded(event.orderId);" }
+];
+
+export function ReviewLensArt() {
+  const [fixed, setFixed] = useState(false);
+  const lines = fixed ? RL_AFTER : RL_BEFORE;
+
+  return (
+    <figure className={`win ${styles.rl}`}>
+      <div className="win__bar">
+        <span className="chip chip--gate">with fixes</span>
+        <span className="win__title">src/webhooks/payments.ts</span>
+        <span className={styles.toggle}>
+          <button
+            type="button"
+            className={`${styles.tgBtn} ${fixed ? styles.tgOn : ""}`}
+            aria-pressed={fixed}
+            onClick={() => setFixed(!fixed)}
+          >
+            {fixed ? "Show the issue" : "Show the fix"}
+          </button>
+        </span>
+      </div>
+
+      <div className={styles.rlDiff}>
+        {lines.map((l) => (
+          <div
+            key={`${fixed}-${l.n}`}
+            className={`${styles.rlLine} ${l.sign === "+" ? styles.rlAdd : ""} ${fixed && l.sign === "+" ? styles.rlNew : ""}`}
+          >
+            <span className={styles.rlNo}>{l.n}</span>
+            <span className={styles.rlSign}>{l.sign}</span>
+            <code>{l.code}</code>
+          </div>
+        ))}
+        {!fixed && (
+          <div className={styles.rlNote}>
+            <p className={styles.rlNoteHead}>
+              <span className={styles.rlSev}>1 · must fix</span>
+              Refund runs twice on a retried webhook
+            </p>
+            <p className={styles.rlNoteBody}>
+              A slow reply makes the provider retry, and nothing checks the
+              order was already refunded.
+            </p>
+          </div>
+        )}
+      </div>
+
+      <div className="win__foot">
+        <span className={fixed ? styles.optPass : ""}>
+          {fixed
+            ? "suggested change · posts only if you confirm"
+            : "1 must fix · 1 should fix · 1 nice to have"}
+        </span>
+      </div>
+    </figure>
+  );
+}
+
 export function OptimizeArt() {
   const [stage, setStage] = useState(0); /* 0 fresh · 1 rolled forward · 2 reverted */
   const applied = stage === 1;

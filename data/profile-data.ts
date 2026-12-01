@@ -17,6 +17,7 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/kswork",
   github: "https://github.com/KSWORK2001",
   website: "https://kswork2001.github.io",
+  reviewlensSite: "https://reviewlens-beta-seven.vercel.app",
 
   /* The three things that are true right now, in the order someone
      reading this actually cares about them. */
@@ -122,6 +123,22 @@ export const profile = {
   ],
 
   projects: [
+    {
+      title: "ReviewLens",
+      year: "2026",
+      stack: "Claude Code plugin · Node · GitHub CLI · static HTML",
+      summary:
+        "A code reviewer for the pull requests I review, built as a Claude Code plugin. It reads every changed file and commit, and writes a page that explains the change: the verdict, how it works file by file, each issue with its file, line and fix, and the questions worth asking the author. The page can approve, request changes, merge or comment, but every button shows exactly what it will do and waits for a yes. It runs on my own Claude Code login, keeps a private list of what people promised to do later, and never posts on its own.",
+      metrics: [
+        "every file reviewed, in parts",
+        "nothing posts without a yes",
+        "zero npm dependencies",
+        "runs on your Claude Code login"
+      ],
+      art: "reviewlens",
+      href: "https://reviewlens-beta-seven.vercel.app",
+      hrefLabel: "Website"
+    },
     {
       title: "Echo",
       year: "2026",

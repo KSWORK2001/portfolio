@@ -1027,3 +1027,78 @@
     transition: none;
   }
 }
+
+/* ── ReviewLens: a diff with the review's note on its line ───────── */
+.rl {
+  overflow: hidden;
+}
+.rlDiff {
+  padding: 0.55rem 0 0.4rem;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+}
+.rlLine {
+  display: grid;
+  grid-template-columns: 2.6rem 1rem minmax(0, 1fr);
+  padding: 0.2rem 0.9rem 0.2rem 0;
+  color: var(--tx-on-dark-2);
+}
+.rlLine code {
+  font: inherit;
+  color: var(--tx-on-dark);
+  white-space: pre;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rlNo {
+  text-align: right;
+  padding-right: 0.75rem;
+  color: color-mix(in oklch, var(--tx-on-dark-2) 70%, transparent);
+}
+.rlAdd {
+  background: color-mix(in oklch, var(--pass) 8%, transparent);
+}
+.rlAdd .rlSign {
+  color: var(--pass-lift);
+}
+.rlNew {
+  animation: rlIn 0.4s var(--ease) backwards;
+}
+@keyframes rlIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+.rlNote {
+  margin: 0.5rem 0.9rem 0.3rem 3.6rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  background: color-mix(in oklch, var(--fail) 8%, transparent);
+  box-shadow: inset 2px 0 0 var(--fail);
+}
+.rlNoteHead {
+  font-size: 0.82rem;
+  color: var(--tx-on-dark);
+}
+.rlSev {
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  color: var(--fail);
+  margin-right: 0.45rem;
+}
+.rlNoteBody {
+  font-size: 0.78rem;
+  color: var(--tx-on-dark-2);
+  margin-top: 0.25rem;
+}
+@media (max-width: 620px) {
+  .rlNote {
+    margin-left: 0.9rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rlNew {
+    animation: none;
+  }
+}

@@ -107,6 +107,12 @@
 .state.gate {
   background: color-mix(in oklch, var(--gate) 14%, transparent);
 }
+.run {
+  color: var(--run);
+}
+.state.run {
+  background: color-mix(in oklch, var(--run) 13%, transparent);
+}
 
 /* The row where the run catches itself gets a hairline in the margin —
    it is the only step that matters to the argument. */

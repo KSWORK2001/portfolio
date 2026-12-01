@@ -1,17 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import styles from "./AgentRun.module.css";
+import styles from "./HeroRun.module.css";
 
 /**
- * The hero artwork: one orchestrator run, laid out the way a run is.
+ * The hero artwork: a ReviewLens review of a pull request, as it lands.
  *
- * It is interactive for one reason. The whole page argues that these
- * systems stop on their own before doing something expensive, and the
- * cheapest way to prove that is to make you be the thing they stop for.
- * The run reaches the billing write, refuses to go further, and waits.
- * Whatever you pick, the outcome is real: approve and it commits, deny
- * and nothing is written. Nobody scrolls past their own decision.
+ * A mock, with a made-up repo and made-up findings, but laid out the way
+ * the plugin reports a review. It is interactive for the same reason the
+ * plugin is built the way it is: nothing goes to GitHub until a person
+ * decides. The review reads every file, says what it found, and waits.
+ * Whatever you pick is what gets posted, and only because you picked it.
  *
  * This owns its entrance animation rather than borrowing the page's
  * shared feed observer, because replaying has to be able to restart it
@@ -19,21 +18,21 @@ import styles from "./AgentRun.module.css";
  */
 
 const STEPS = [
-  { action: "retrieve", detail: "12 docs · pgvector · 240 ms", state: "pass", label: "ok" },
-  { action: "route", detail: "invoice_flow · conf 0.93", state: "pass", label: "ok" },
-  { action: "validate", detail: "3 params failed schema", state: "fail", label: "fail" },
-  { action: "repair", detail: "re-read tool output · retry 1/3", state: "pass", label: "ok" },
-  { action: "gate", detail: "writes to billing — needs a human", state: "gate", label: "held" }
+  { action: "read", detail: "38 files · 6 commits · every line", state: "pass", label: "ok" },
+  { action: "critical", detail: "Refund runs twice on a retry", state: "fail", label: "must fix" },
+  { action: "important", detail: "No test for partial refunds", state: "gate", label: "should fix" },
+  { action: "minor", detail: "formatCents repeats money.format", state: "run", label: "nice" },
+  { action: "verdict", detail: "Ready to merge, with fixes", state: "gate", label: "your call" }
 ] as const;
 
-type Decision = "pending" | "approved" | "denied";
+type Decision = "pending" | "approved" | "changes";
 
-export function AgentRun() {
+export function ReviewLensRun() {
   const [decision, setDecision] = useState<Decision>("pending");
   const [live, setLive] = useState(false);
   const listRef = useRef<HTMLOListElement>(null);
 
-  /* Hold the run back until it is on screen, so it appears to happen
+  /* Hold the review back until it is on screen, so it appears to land
      while you are watching rather than having finished without you. */
   useEffect(() => {
     const el = listRef.current;
@@ -57,7 +56,7 @@ export function AgentRun() {
     );
     io.observe(el);
 
-    /* If the observer never reports, show the run anyway. */
+    /* If the observer never reports, show the review anyway. */
     const failsafe = window.setTimeout(() => setLive(true), 2600);
     return () => {
       io.disconnect();
@@ -75,39 +74,24 @@ export function AgentRun() {
 
   const outcome =
     decision === "approved"
-      ? { action: "commit", detail: "$12,480 posted to billing", state: "pass", label: "ok" }
-      : { action: "halted", detail: "nothing was written", state: "fail", label: "stop" };
+      ? { action: "posted", detail: "Approved as you · 2 line comments", state: "pass", label: "ok" }
+      : { action: "posted", detail: "Changes requested · 1 one-click fix", state: "pass", label: "ok" };
 
   return (
     <div className={styles.stage}>
       <figure className={`win ${styles.run}`}>
         <div className="win__bar">
-          {/* Green has to keep meaning "passed", so a denied run reads as
-              held rather than finished. */}
           <span
-            className={`chip ${
-              decision === "pending"
-                ? "chip--run"
-                : decision === "approved"
-                  ? "chip--pass"
-                  : "chip--gate"
-            }`}
+            className={`chip ${decision === "pending" ? "chip--run" : decision === "approved" ? "chip--pass" : "chip--gate"}`}
           >
             <span className="dot" />
-            {decision === "pending"
-              ? "running"
-              : decision === "approved"
-                ? "committed"
-                : "halted"}
+            {decision === "pending" ? "reviewing" : decision === "approved" ? "approved" : "changes requested"}
           </span>
-          <span className="win__title">orchestrator · run #4187</span>
-          <span className="win__end">step {decision === "pending" ? 5 : 6}</span>
+          <span className="win__title">reviewlens · acme/checkout #214</span>
+          <span className="win__end">4 findings</span>
         </div>
 
-        <ol
-          ref={listRef}
-          className={`${styles.steps} ${live ? styles.live : ""}`}
-        >
+        <ol ref={listRef} className={`${styles.steps} ${live ? styles.live : ""}`}>
           {STEPS.map((step) => (
             <li key={step.action} className={styles.step}>
               <span className={`${styles.action} ${styles[step.state]}`}>{step.action}</span>
@@ -128,7 +112,7 @@ export function AgentRun() {
         <div className={styles.gateBar} aria-live="polite">
           {decision === "pending" ? (
             <>
-              <span className={styles.gateAsk}>Approve this write?</span>
+              <span className={styles.gateAsk}>Post your review?</span>
               <span className={styles.gateBtns}>
                 <button
                   type="button"
@@ -137,40 +121,33 @@ export function AgentRun() {
                 >
                   Approve
                 </button>
-                <button
-                  type="button"
-                  className={styles.gateBtn}
-                  onClick={() => setDecision("denied")}
-                >
-                  Deny
+                <button type="button" className={styles.gateBtn} onClick={() => setDecision("changes")}>
+                  Request changes
                 </button>
               </span>
             </>
           ) : (
             <>
               <span className={styles.gateAsk}>
-                {decision === "approved"
-                  ? "You approved it. That is the only reason it wrote anything."
-                  : "You denied it. The run ended without touching billing."}
+                Posted because you said so. It never posts on its own.
               </span>
               <button type="button" className={styles.replay} onClick={replay}>
-                Run it again
+                Review it again
               </button>
             </>
           )}
         </div>
       </figure>
 
-      {/* A run that passes is only evidence if the suite behind it is
-          still green. */}
+      {/* The review is only worth trusting if nothing was skipped. */}
       <figure className={`win ${styles.evalCard}`}>
-        <figcaption className={styles.evalCap}>Nightly eval</figcaption>
+        <figcaption className={styles.evalCap}>Every file reviewed</figcaption>
         <p className={styles.evalNum}>
-          412<span className={styles.evalOf}> / 420</span>
+          38<span className={styles.evalOf}> / 38</span>
         </p>
-        <p className={styles.evalSub}>golden workflows passed</p>
+        <p className={styles.evalSub}>files read, none skipped</p>
         <span className={styles.evalBar} aria-hidden="true">
-          <i style={{ width: "98.1%" }} />
+          <i style={{ width: "100%" }} />
         </span>
       </figure>
     </div>

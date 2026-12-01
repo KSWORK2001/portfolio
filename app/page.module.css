@@ -54,6 +54,17 @@
   color: var(--color-muted);
 }
 
+/* The one lit item in the meta line: it points at the release below. */
+.metaNew {
+  color: var(--gate);
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in oklch, var(--gate) 45%, transparent);
+  transition: border-color 0.18s ease;
+}
+.metaNew:hover {
+  border-color: var(--gate);
+}
+
 /* At rest the run leans in from the right, so the depth is there
    before anyone moves a pointer. */
 .heroArt {
@@ -91,6 +102,42 @@
 }
 .nowCell:nth-child(3) {
   transition-delay: 0.24s;
+}
+.nowCell:nth-child(4) {
+  transition-delay: 0.36s;
+}
+
+/* ── Latest release ──────────────────────────────────────────── */
+
+/* The flight crosses the portal behind this section, so it sits on the
+   same frosted glass as the footer and reads over whatever passes. */
+.release {
+  padding-block: clamp(1.8rem, 4vw, 3rem);
+  border: 1px solid var(--chrome-line);
+  border-radius: 20px;
+  background: color-mix(in oklch, var(--chrome-2) 70%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .release {
+    background: var(--chrome-2);
+  }
+}
+.releaseTag {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--gate);
+  letter-spacing: 0.02em;
+  margin-bottom: 1rem;
+}
+.releaseRow {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 2.4rem;
+}
+.releaseActions {
+  margin-top: 2.2rem;
+  margin-bottom: 0;
 }
 
 /* ── Work ────────────────────────────────────────────────────── */

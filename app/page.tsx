@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { NightField } from "@/components/site/NightField";
-import { AgentRun } from "@/components/work/AgentRun";
+import { ReviewLensRun } from "@/components/work/ReviewLensRun";
 import { EvalMatrix } from "@/components/work/EvalMatrix";
 import { GateCollapse } from "@/components/work/GateCollapse";
 import {
@@ -10,6 +10,7 @@ import {
   EchoArt,
   EchoHQArt,
   OptimizeArt,
+  ReviewLensArt,
   TokenLessArt
 } from "@/components/work/ProjectArt";
 import { PullRequest } from "@/components/work/PullRequest";
@@ -39,6 +40,7 @@ const DownloadIcon = () => (
 );
 
 const ART = {
+  reviewlens: ReviewLensArt,
   echo: EchoArt,
   tokenless: TokenLessArt,
   alpaca: AlpacaArt,
@@ -54,6 +56,26 @@ const ROLE_ART = {
   pr: PullRequest,
   gate: GateCollapse
 };
+
+/* What the ReviewLens 2.0 release does, in the order a reviewer cares. */
+const RELEASE = [
+  {
+    key: "Reads all of it",
+    text: "Every changed file and every commit. A big change is reviewed in parts and still gets one verdict."
+  },
+  {
+    key: "A page to argue from",
+    text: "The verdict, how the change works file by file, issues with file and line and a fix, and questions for the author."
+  },
+  {
+    key: "Asks before it acts",
+    text: "Approve, request changes, merge or comment from the page. Each one shows exactly what it will do and waits for a yes."
+  },
+  {
+    key: "Stays on your machine",
+    text: "It runs on your Claude Code login: no API key, pages saved locally, and a server that only listens on 127.0.0.1."
+  }
+];
 
 const LOOP = [
   {
@@ -110,11 +132,16 @@ export default function HomePage() {
               <li>Atlanta, GA</li>
               <li>{profile.role} at The Home Depot</li>
               <li>MS CS at Georgia Tech</li>
+              <li>
+                <a className={styles.metaNew} href="#reviewlens">
+                  New: ReviewLens 2.0
+                </a>
+              </li>
             </ul>
           </div>
 
           <div className={styles.heroArt} data-reveal data-tilt="6">
-            <AgentRun />
+            <ReviewLensRun />
           </div>
         </div>
       </section>
@@ -128,6 +155,41 @@ export default function HomePage() {
               <p>{item.text}</p>
             </article>
           ))}
+        </div>
+      </section>
+
+      {/* ── Latest release ───────────────────────────────────── */}
+      <section className="sec" id="reviewlens">
+        <div className={`wrap ${styles.release}`}>
+          <p className={styles.releaseTag} data-reveal>
+            New release · ReviewLens 2.0 · November 2026
+          </p>
+          <h2 className="sec__h sec__h--wide" data-reveal>
+            A code reviewer that reads every file, then waits for you.
+          </h2>
+          <p className="sec__p" data-reveal>
+            ReviewLens is a Claude Code plugin for the pull requests I review.
+            It writes a page that explains the change, ranks what is wrong with
+            a fix for each, and does nothing on GitHub until I confirm.
+          </p>
+
+          <div className={`${styles.nowRow} ${styles.releaseRow}`}>
+            {RELEASE.map((item) => (
+              <article className={styles.nowCell} key={item.key} data-reveal>
+                <h3>{item.key}</h3>
+                <p>{item.text}</p>
+              </article>
+            ))}
+          </div>
+
+          <div className={`${styles.actions} ${styles.releaseActions}`} data-reveal>
+            <a className="btn btn--solid" href={profile.reviewlensSite} target="_blank" rel="noreferrer">
+              See the website
+            </a>
+            <a className="btn btn--ghost" href="#projects">
+              How it is built
+            </a>
+          </div>
         </div>
       </section>
 

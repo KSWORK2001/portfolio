@@ -125,7 +125,7 @@ app/
 components/
   site/                       # Bar, Footer, ScrollFX
   work/                       # All the artwork, plus useInView
-                              #   AgentRun      hero, interactive
+                              #   ReviewLensRun hero, interactive
                               #   QuotaPanel    Home Depot — Galaxy
                               #   PullRequest   Capital One — agent-authored PR
                               #   GateCollapse  AT&T — intervention drop
@@ -157,7 +157,7 @@ public/
   fact — 20×, 95%, mid-400s to under 20, 30+ merged PRs — comes from the
   résumé. `GateCollapse` shows only the two real numbers for that reason,
   rather than a smoother five-point curve.
-- `AgentRun` owns its own entrance animation instead of using the shared
+- `ReviewLensRun` owns its own entrance animation instead of using the shared
   `[data-reveal]` observer, because replaying has to restart it and a class
   applied from outside would not survive the reset. The hidden state is
   scoped to `html.js` so the run is visible with scripting off.
