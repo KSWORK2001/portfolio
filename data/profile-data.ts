@@ -169,7 +169,7 @@ export const profile = {
         "35 tok/s warm off a disk-backed MoE"
       ],
       art: "alpaca",
-      href: "https://kswork2001.github.io/alpaca-releases/",
+      href: "https://alpaca-website-eight.vercel.app",
       hrefLabel: "Website"
     },
     {
