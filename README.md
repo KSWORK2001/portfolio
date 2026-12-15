@@ -131,7 +131,7 @@ components/
                               #   GateCollapse  AT&T — intervention drop
                               #   WorkflowMap   the loop — agent graph
                               #   EvalMatrix    the loop — 420 golden workflows
-                              #   ProjectArt    Echo, TokenLess, Market
+                              #   ProjectArt    one per project (Echo, Alpaca, Tango…)
   ui/                         # ConsoleEgg
 data/
   profile-data.ts             # All copy and content

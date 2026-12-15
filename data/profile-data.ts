@@ -128,12 +128,13 @@ export const profile = {
       year: "2026",
       stack: "Claude Code plugin · Node · GitHub CLI · static HTML",
       summary:
-        "A code reviewer for the pull requests I review, built as a Claude Code plugin. It reads every changed file and commit, and writes a page that explains the change: the verdict, how it works file by file, each issue with its file, line and fix, and the questions worth asking the author. The page can approve, request changes, merge or comment, but every button shows exactly what it will do and waits for a yes. It runs on my own Claude Code login, keeps a private list of what people promised to do later, and never posts on its own.",
+        "A code reviewer for the pull requests I review, built as a Claude Code plugin. It reads every changed file and commit, and writes a page that explains the change: the verdict, how it works file by file, each issue with its file, line and fix, what the change left behind, and the questions worth asking the author. The page can approve, request changes, merge or comment, but every button shows exactly what it will do and waits for a yes. A band above the chat box keeps a checklist for my own branch (run it, review it, check CI, compare it with another branch), and it writes demos of what a repo shipped. It runs on my own Claude Code login and never posts on its own.",
       metrics: [
         "every file reviewed, in parts",
         "nothing posts without a yes",
         "zero npm dependencies",
-        "runs on your Claude Code login"
+        "runs on your Claude Code login",
+        "2.7: Compare, CI and Demo"
       ],
       art: "reviewlens",
       href: "https://reviewlens-beta-seven.vercel.app",
@@ -142,15 +143,15 @@ export const profile = {
     {
       title: "Echo",
       year: "2026",
-      stack: "Tauri · Rust · React · SQLite · Whisper",
+      stack: "Tauri · Rust · React · SQLite · Whisper · MCP",
       summary:
-        "A desktop AI assistant that floats over whatever you already have open — drafting replies mid-call, holding a task list in the corner, and driving the mouse and keyboard through routines. The overlay is invisible to screen capture, so sharing your screen does not share Echo. Speech runs on-device; replies go through your own provider account, with nothing metered in between.",
+        "A desktop AI assistant that floats over whatever you already have open — drafting replies mid-call, holding a task list in the corner, and driving the mouse and keyboard through routines you can take over mid-run and hand back. The overlay is invisible to screen capture, so sharing your screen does not share Echo. Transcription runs on-device; replies come from your own Claude Code or Codex login, or a local Alpaca model, with nothing metered in between. Echo now shares your meetings, decisions, calendar and tasks with other apps over MCP, so Claude can look things up in it, and drive it if you allow.",
       metrics: [
         "10 MB installed",
         "sub-100 ms cold start",
         "50% less RAM than Electron",
-        "8+ LLM providers",
-        "300+ downloads"
+        "Claude Code, Codex or Alpaca",
+        "500+ downloads"
       ],
       art: "echo",
       href: "https://github.com/KSWORK2001/Echo-releases/releases/latest",
@@ -159,18 +160,35 @@ export const profile = {
     {
       title: "Alpaca",
       year: "2026",
-      stack: "Python · FastAPI · MLX · vanilla JS",
+      stack: "Python · FastAPI · MLX · Tauri · vanilla JS",
       summary:
-        "A local model runtime for Apple Silicon — sort of like Ollama, but better. One gateway supervises the MLX server and speaks both API dialects at once (OpenAI /v1 and Ollama-native), with a chat UI, DuckDuckGo-grounded answers, one-click model switching, and a CLI designed so an AI agent can drive the whole thing from a shell. A playground mode repacks MoE experts onto SSD via mmap so models bigger than RAM still run — slowly, and it says so.",
+        "A local model runtime for Apple Silicon — sort of like Ollama, but better — that grew into a Mac app. One gateway supervises the MLX server and speaks both API dialects at once (OpenAI /v1 and Ollama-native), so Echo, Tango and anything else on the machine can use it as-is. Around it: Chat, Code (a local coding agent that opens pull requests), Talk, Draw and Live video; docs, sheets and slides written beside the chat; and Knowledge, which answers from your own files and cites them. It browses Hugging Face, converts GGUF-only models to MLX, fine-tunes a LoRA on your own chats, and updates itself from a signed feed or Homebrew.",
       metrics: [
         "OpenAI + Ollama APIs at once",
-        "agent-first CLI, JSON everywhere",
-        "SSD offload for >RAM models",
-        "35 tok/s warm off a disk-backed MoE"
+        "Chat, Code, Talk, Draw, Live",
+        "signed self-updates, Homebrew cask",
+        "GGUF to MLX, 8B on a 16 GB Mac",
+        "agent-first CLI, JSON everywhere"
       ],
       art: "alpaca",
       href: "https://alpaca-website-eight.vercel.app",
       hrefLabel: "Website"
+    },
+    {
+      title: "Tango",
+      year: "2026",
+      stack: "Fork of Rakazo · TypeScript · Hono · Postgres · Electron · Expo",
+      summary:
+        "My fork of Rakazo, the open-source, self-hosted app for AI teammates, renamed Tango and built on. Each bot gets a job, its own memory, routines and computer, on web, desktop and phone; that much is Rakazo's, credited under its Apache-2.0 license, and the fork still takes upstream's changes. What I added: bots that manage other bots through a reporting chart, so a top-level bot hands work down instead of reaching across the whole space; a board with due dates that only bots their owner allows can change; one-step connections to Jira, to Echo's meetings and to a model running in Alpaca; and a demo mode that runs the whole app with no model key.",
+      metrics: [
+        "bots manage bots by reporting line",
+        "board edits need the owner's grant",
+        "Jira, Echo and Alpaca in one step",
+        "demo mode, no model key"
+      ],
+      art: "tango",
+      href: "https://github.com/KSWORK2001/rakazo",
+      hrefLabel: "Source"
     },
     {
       title: "Cellar",

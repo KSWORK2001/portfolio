@@ -11,6 +11,7 @@ import {
   EchoHQArt,
   OptimizeArt,
   ReviewLensArt,
+  TangoArt,
   TokenLessArt
 } from "@/components/work/ProjectArt";
 import { PullRequest } from "@/components/work/PullRequest";
@@ -44,6 +45,7 @@ const ART = {
   echo: EchoArt,
   tokenless: TokenLessArt,
   alpaca: AlpacaArt,
+  tango: TangoArt,
   cellar: CellarArt,
   avenue: AvenueArt,
   council: EchoHQArt,
@@ -57,23 +59,23 @@ const ROLE_ART = {
   gate: GateCollapse
 };
 
-/* What the ReviewLens 2.0 release does, in the order a reviewer cares. */
+/* What ReviewLens added between 2.0 and 2.7, in the order a reviewer cares. */
 const RELEASE = [
   {
-    key: "Reads all of it",
-    text: "Every changed file and every commit. A big change is reviewed in parts and still gets one verdict."
+    key: "Finds what was left behind",
+    text: "Docs, tests, config and callers that still describe what the change removed, plus checks against the linked issue and the repo's own rules."
   },
   {
-    key: "A page to argue from",
-    text: "The verdict, how the change works file by file, issues with file and line and a fix, and questions for the author."
+    key: "Questions you can answer",
+    text: "On your own change, answer the questions for the author right on the page, and they go straight to Claude in the chat."
   },
   {
-    key: "Asks before it acts",
-    text: "Approve, request changes, merge or comment from the page. Each one shows exactly what it will do and waits for a yes."
+    key: "A band above the chat box",
+    text: "A checklist for the branch you are on: run it, review it, see what CI says, or compare it with another branch side by side."
   },
   {
-    key: "Stays on your machine",
-    text: "It runs on your Claude Code login: no API key, pages saved locally, and a server that only listens on 127.0.0.1."
+    key: "A demo of what shipped",
+    text: "Talking points and a demo path for what a repository shipped lately, written from its merged pull requests and releases."
   }
 ];
 
@@ -134,7 +136,7 @@ export default function HomePage() {
               <li>MS CS at Georgia Tech</li>
               <li>
                 <a className={styles.metaNew} href="#reviewlens">
-                  New: ReviewLens 2.0
+                  New: ReviewLens 2.7
                 </a>
               </li>
             </ul>
@@ -162,15 +164,16 @@ export default function HomePage() {
       <section className="sec" id="reviewlens">
         <div className={`wrap ${styles.release}`}>
           <p className={styles.releaseTag} data-reveal>
-            New release · ReviewLens 2.0 · November 2026
+            New release · ReviewLens 2.7 · December 2026
           </p>
           <h2 className="sec__h sec__h--wide" data-reveal>
             A code reviewer that reads every file, then waits for you.
           </h2>
           <p className="sec__p" data-reveal>
-            ReviewLens is a Claude Code plugin for the pull requests I review.
-            It writes a page that explains the change, ranks what is wrong with
-            a fix for each, and does nothing on GitHub until I confirm.
+            ReviewLens is a Claude Code plugin for the pull requests I review,
+            and now for the ones I write. It writes a page that explains the
+            change, ranks what is wrong with a fix for each, and does nothing
+            on GitHub until I confirm.
           </p>
 
           <div className={`${styles.nowRow} ${styles.releaseRow}`}>

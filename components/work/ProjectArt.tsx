@@ -772,6 +772,101 @@ export function ReviewLensArt() {
   );
 }
 
+/* Tango's reporting chart. A top-level bot manages every bot in the
+   space; any other bot manages only itself and the bots below it. The
+   guide pieces draw the tree: tee and end are elbows, rail carries a
+   parent's line past a deeper row, gap leaves the column empty. */
+type Guide = "tee" | "end" | "rail" | "gap";
+
+const BOTS: {
+  name: string;
+  boss: string | null;
+  guide: Guide[];
+  board: boolean;
+}[] = [
+  { name: "Chief", boss: null, guide: [], board: true },
+  { name: "Research", boss: "Chief", guide: ["tee"], board: false },
+  { name: "Scout", boss: "Research", guide: ["rail", "end"], board: false },
+  { name: "Ops", boss: "Chief", guide: ["end"], board: true },
+  { name: "Inbox", boss: "Ops", guide: ["gap", "end"], board: false }
+];
+
+/** Every bot below `name`, nearest first. */
+function below(name: string): string[] {
+  return BOTS.filter((b) => b.boss === name).flatMap((b) => [
+    b.name,
+    ...below(b.name)
+  ]);
+}
+
+const andList = (xs: string[]): string =>
+  xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`;
+
+/**
+ * A Tango space as a reporting chart. Pick a bot and the bots it can
+ * manage light up; the rest dim, because that is the point of the
+ * chart: work gets handed down, not across.
+ */
+export function TangoArt() {
+  const [pick, setPick] = useState("Research");
+  const bot = BOTS.find((b) => b.name === pick) ?? BOTS[0];
+  const reach = bot.boss
+    ? [bot.name, ...below(bot.name)]
+    : BOTS.map((b) => b.name);
+  const reports = below(bot.name);
+
+  return (
+    <figure className={`win ${styles.tango}`}>
+      <div className="win__bar">
+        <span className="chip chip--run">Reports to</span>
+        <span className="win__title">Tango · Launch space</span>
+        <span className="win__end">
+          reach {reach.length} of {BOTS.length}
+        </span>
+      </div>
+
+      <div className={styles.tgoChart} role="group" aria-label="Bots in the space">
+        {BOTS.map((b) => {
+          const on = reach.includes(b.name);
+          return (
+            <button
+              key={b.name}
+              type="button"
+              className={`${styles.tgoRow} ${on ? styles.tgoIn : styles.tgoOut} ${
+                b.name === pick ? styles.tgoPick : ""
+              }`}
+              aria-pressed={b.name === pick}
+              onClick={() => setPick(b.name)}
+            >
+              {b.guide.map((g, n) => (
+                <i key={n} className={`${styles.tgoGuide} ${styles[`tgo_${g}`]}`} aria-hidden="true" />
+              ))}
+              <span className={styles.tgoFace} aria-hidden="true">
+                {b.name[0]}
+              </span>
+              <span className={styles.tgoName}>{b.name}</span>
+              <span className={styles.tgoMeta}>
+                {b.boss ? `reports to ${b.boss}` : "top-level"}
+              </span>
+              {b.board && <span className={styles.tgoTag}>edits board</span>}
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="win__foot" aria-live="polite">
+        <span className={styles.tgoNote} key={pick}>
+          {bot.boss
+            ? `${bot.name} reports to ${bot.boss}, and manages ${
+                reports.length ? `itself and ${andList(reports)}` : "only itself"
+              }.`
+            : `${bot.name} is top-level, so it manages every bot in the space.`}
+        </span>
+      </div>
+    </figure>
+  );
+}
+
 export function OptimizeArt() {
   const [stage, setStage] = useState(0); /* 0 fresh · 1 rolled forward · 2 reverted */
   const applied = stage === 1;
